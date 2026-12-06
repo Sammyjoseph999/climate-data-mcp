@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import threading
 from collections.abc import Callable
 from datetime import date
@@ -9,15 +10,19 @@ from functools import lru_cache
 
 import pandas as pd
 
-# Sources the server offers. Only sources that need no credentials are on by default.
+# Sources the server offers. Only sources that need no credentials. "toolkit" is the climate-toolkit
+# source name; CHIRPS goes through the toolkit's direct cloud route (Python >= 3.12 and the cloud
+# extra), because its `chirps` alias is the Earth Engine copy.
 SOURCES = {
-    "nasa_power": {"variables": ["precipitation", "max_temperature", "min_temperature"], "from": "1981-01-01",
-                   "resolution": "0.5 x 0.625 deg", "credentials": "none", "licence": "free use with citation (NASA POWER)"},
+    "nasa_power": {"variables": ["precipitation", "max_temperature", "min_temperature"], "from": "1984-01-01",
+                   "resolution": "0.5 x 0.625 deg", "credentials": "none", "licence": "free use with citation (NASA POWER)",
+                   "toolkit": "nasa_power"},
     "chirps": {"variables": ["precipitation"], "from": "1981-01-01", "resolution": "0.05 deg", "credentials": "none",
-               "licence": "public domain (CC0)"},
+               "licence": "public domain (CC0, Climate Hazards Center)", "toolkit": "chirps_v3_daily_rnl"},
 }
 VARIABLES = {"precipitation", "max_temperature", "min_temperature"}
 MAX_DAYS = 3 * 366 + 1
+CACHE_DIR = os.environ.get("CLIMATE_MCP_CACHE", "cache")
 
 
 class InputError(ValueError):
@@ -52,9 +57,12 @@ Fetcher = Callable[[str, float, float, date, date], pd.DataFrame]
 def toolkit_fetcher(source: str, lat: float, lon: float, d0: date, d1: date) -> pd.DataFrame:
     """Daily data from climate-toolkit, without Earth Engine, indexed by date."""
     import climate_toolkit as ct
+    from climate_toolkit.fetch_data.source_data.sources.utils.models import ClimateVariable
 
-    df = ct.fetch_climate_data(source=source, location_coord=(lat, lon), date_from=d0, date_to=d1,
-                               verbose=False, allow_gee=False)
+    # Ask only for this source's variables: the toolkit's default set includes Earth Engine soil layers.
+    variables = [getattr(ClimateVariable, v) for v in SOURCES[source]["variables"]]
+    df = ct.fetch_climate_data(source=SOURCES[source]["toolkit"], location_coord=(lat, lon), variables=variables,
+                               date_from=d0, date_to=d1, verbose=False, allow_gee=False, cache_dir=CACHE_DIR)
     if "date" in df.columns:
         df = df.set_index("date")
     df.index = pd.to_datetime(df.index)

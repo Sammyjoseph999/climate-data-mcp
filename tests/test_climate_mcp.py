@@ -95,3 +95,39 @@ def test_server_tools_end_to_end_with_a_stub():
     assert {"list_sources", "rainfall_summary", "monthly_rainfall", "heat_summary", "compare_sources"} <= names
     assert ok.data["hot_days"] == 4
     assert bad.is_error and "unknown source" in bad.content[0].text
+
+
+def test_toolkit_fetcher_asks_for_source_variables_without_earth_engine(monkeypatch):
+    import climate_toolkit as ct
+    from climate_mcp.data import toolkit_fetcher
+
+    seen = {}
+
+    def fake(**kw):
+        seen.update(kw)
+        return pd.DataFrame({"date": ["2023-01-01", "2023-01-02"], "precipitation": [1.0, 0.0]})
+
+    monkeypatch.setattr(ct, "fetch_climate_data", fake)
+    df = toolkit_fetcher("chirps", -1.29, 36.82, date(2023, 1, 1), date(2023, 1, 2))
+    assert seen["source"] == "chirps_v3_daily_rnl" and seen["allow_gee"] is False
+    assert [v.name for v in seen["variables"]] == ["precipitation"]
+    assert isinstance(df.index, pd.DatetimeIndex) and list(df["precipitation"]) == [1.0, 0.0]
+
+
+def test_data_layer_reports_source_errors_and_missing_columns():
+    def broken(*a):
+        raise ConnectionError("host unreachable")
+    with pytest.raises(RuntimeError, match="nasa_power request failed: ConnectionError"):
+        DataLayer(broken).series("nasa_power", 0, 0, date(2023, 1, 1), date(2023, 1, 2), "precipitation")
+    layer = DataLayer(fake_fetcher([]))
+    with pytest.raises(RuntimeError, match="no min_temperature column"):
+        layer.series("nasa_power", 0, 0, date(2023, 1, 1), date(2023, 1, 2), "min_temperature")
+
+
+def test_nasa_power_window_and_future_dates():
+    with pytest.raises(InputError, match="nasa_power starts on 1984-01-01"):
+        check("nasa_power", 0, 0, "1983-12-01", "1984-01-05")
+    from datetime import timedelta
+    today = date.today()
+    with pytest.raises(InputError, match="past"):
+        check("nasa_power", 0, 0, str(today - timedelta(days=10)), str(today))
