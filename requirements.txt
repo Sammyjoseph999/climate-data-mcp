@@ -1,0 +1,3 @@
+# climate-toolkit from PyPI. The cloud extra (Python >= 3.12) gives CHIRPS without Earth Engine.
+climate-toolkit[cloud]==0.3.0
+fastmcp>=4.2,<5
