@@ -18,7 +18,7 @@ SOURCES = {
                    "resolution": "0.5 x 0.625 deg", "credentials": "none", "licence": "free use with citation (NASA POWER)",
                    "toolkit": "nasa_power"},
     "chirps": {"variables": ["precipitation"], "from": "1981-01-01", "resolution": "0.05 deg", "credentials": "none",
-               "licence": "public domain (CC0, Climate Hazards Center)", "toolkit": "chirps_v3_daily_rnl"},
+               "licence": "CC BY 4.0 (UCSB Climate Hazards Center; cite doi:10.15780/G2JQ0P)", "toolkit": "chirps_v3_daily_rnl"},
 }
 VARIABLES = {"precipitation", "max_temperature", "min_temperature"}
 MAX_DAYS = 3 * 366 + 1

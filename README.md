@@ -4,7 +4,7 @@ An MCP server that lets a language model ask for point climate data (rainfall, d
 
 **Question for part B:** does a small local model answer numeric climate questions more accurately with these tools than without them, and how close does it get to a fixed scripted pipeline?
 
-**Status:** part A (the server) is done and tested with a stubbed data layer. No live data has been fetched yet, so there are no results below. Part B (the evaluation) is tracked in issue #2.
+**Status:** part A (the server) is done. It is tested with a stubbed data layer and with real responses from both sources, recorded once and replayed. Part B (the evaluation) is tracked in issue #2, so there are no results yet.
 
 ## Tools
 
@@ -32,9 +32,13 @@ Every tool takes a source, a point (decimal degrees) and an inclusive date range
 | Source | Variables | From | Resolution | Licence |
 |---|---|---|---|---|
 | NASA POWER | precipitation, max and min temperature | 1984 | 0.5° x 0.625° | Free to use with citation; NASA asks to be told if the data are redistributed |
-| CHIRPS v3 (daily) | precipitation | 1981 | 0.05° | Public domain (CC0), Climate Hazards Center |
+| CHIRPS v3 (daily) | precipitation | 1981 | 0.05° | CC BY 4.0, UCSB Climate Hazards Center |
 
 CHIRPS is read through climate-toolkit's direct cloud route (the toolkit's `chirps_v3_daily_rnl` source), which needs Python 3.12 or later and the `cloud` extra. The toolkit's plain `chirps` source is the Earth Engine copy, which this server does not use.
+
+Citations: CHIRPS v3 — Climate Hazards Center CHIRPS3 Data Repository, https://doi.org/10.15780/G2JQ0P, and Funk, C. et al. (2026), The Climate Hazards Center Infrared Precipitation with Stations, Version 3, *Scientific Data* 13, 718, https://doi.org/10.1038/s41597-026-07096-4. When read from the dynamical.org copy: "UCSB CHC CHIRPS from dynamical.org". NASA POWER — data obtained from the NASA Langley Research Center (LaRC) POWER Project, funded through the NASA Earth Science/Applied Science Program.
+
+`tests/fixtures/` holds two small recorded responses (Lodwar, Kenya, March-May 2022: 92 days from each source), shared under the source licences and citations above. `scripts/record_responses.py` re-records them.
 
 ## Running it
 
@@ -42,12 +46,13 @@ CHIRPS is read through climate-toolkit's direct cloud route (the toolkit's `chir
 python -m venv .venv && source .venv/bin/activate   # Python 3.12+
 pip install -r requirements.txt pytest
 pytest -q                                           # no network needed
+CLIMATE_MCP_LIVE=1 pytest -q -k live                # optional: refetch live and compare with the recording
 python -m climate_mcp.server                        # MCP over stdio
 ```
 
 ## Using it from an MCP client
 
-Most desktop MCP clients read a JSON config with an `mcpServers` block. Point it at the venv's Python:
+The server speaks MCP over stdio, so it works with any MCP client that can launch local servers. Most desktop MCP clients read a JSON config with an `mcpServers` block. Point it at the venv's Python:
 
 ```json
 {
