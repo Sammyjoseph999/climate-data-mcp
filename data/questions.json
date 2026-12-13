@@ -1,0 +1,380 @@
+[
+ {
+  "id": "q01",
+  "type": "lookup",
+  "text": "How much rain in mm fell at Nairobi (-1.29, 36.82) in 2022 according to CHIRPS?",
+  "kind": "number",
+  "gold": 795.641,
+  "tolerance": 0.3,
+  "calls": 1
+ },
+ {
+  "id": "q02",
+  "type": "lookup",
+  "text": "According to NASA POWER, what was the total rainfall in mm at Kampala (0.35, 32.58) during 2021?",
+  "kind": "number",
+  "gold": 1107.21,
+  "tolerance": 0.3,
+  "calls": 1
+ },
+ {
+  "id": "q03",
+  "type": "lookup",
+  "text": "Using CHIRPS, count the wet days (1 mm or more) at Kisumu (-0.09, 34.77) between 1 March and 31 May 2023.",
+  "kind": "number",
+  "gold": 83.0,
+  "tolerance": 0,
+  "calls": 1
+ },
+ {
+  "id": "q04",
+  "type": "lookup",
+  "text": "In NASA POWER data, how many wet days (at least 1 mm) did Addis Ababa (9.03, 38.74) have from June to September 2022?",
+  "kind": "number",
+  "gold": 109.0,
+  "tolerance": 0,
+  "calls": 1
+ },
+ {
+  "id": "q05",
+  "type": "lookup",
+  "text": "What was the longest dry spell, in days below 1 mm, at Garissa (-0.45, 39.64) in 2021 in the CHIRPS record?",
+  "kind": "number",
+  "gold": 164.0,
+  "tolerance": 0,
+  "calls": 1
+ },
+ {
+  "id": "q06",
+  "type": "lookup",
+  "text": "How long was the longest run of days with under 1 mm of rain at Dodoma (-6.17, 35.74) in 2022, going by NASA POWER?",
+  "kind": "number",
+  "gold": 111.0,
+  "tolerance": 0,
+  "calls": 1
+ },
+ {
+  "id": "q07",
+  "type": "lookup",
+  "text": "On which date did Mombasa (-4.04, 39.66) have its wettest day of 2023 according to CHIRPS?",
+  "kind": "date",
+  "gold": "2023-11-03",
+  "tolerance": 0.0,
+  "calls": 1
+ },
+ {
+  "id": "q08",
+  "type": "lookup",
+  "text": "Give the date of the heaviest one-day rainfall at Nairobi (-1.29, 36.82) in 2021 in NASA POWER.",
+  "kind": "date",
+  "gold": "2021-04-08",
+  "tolerance": 0.0,
+  "calls": 1
+ },
+ {
+  "id": "q09",
+  "type": "lookup",
+  "text": "How many millimetres fell on the wettest day of 2022 at Kampala (0.35, 32.58), according to CHIRPS?",
+  "kind": "number",
+  "gold": 28.015,
+  "tolerance": 0.06,
+  "calls": 1
+ },
+ {
+  "id": "q10",
+  "type": "lookup",
+  "text": "How many days in 2022 had a maximum temperature above 35 °C at Garissa (-0.45, 39.64) according to NASA POWER?",
+  "kind": "number",
+  "gold": 124.0,
+  "tolerance": 0,
+  "calls": 1
+ },
+ {
+  "id": "q11",
+  "type": "lookup",
+  "text": "According to NASA POWER, on how many days between January and March 2023 did Lodwar (3.12, 35.6) exceed 38 °C?",
+  "kind": "number",
+  "gold": 15.0,
+  "tolerance": 0,
+  "calls": 1
+ },
+ {
+  "id": "q12",
+  "type": "lookup",
+  "text": "What was the hottest daily maximum, in °C, at Mombasa (-4.04, 39.66) in 2021 in NASA POWER?",
+  "kind": "number",
+  "gold": 38.73,
+  "tolerance": 0.06,
+  "calls": 1
+ },
+ {
+  "id": "q13",
+  "type": "lookup",
+  "text": "What was the average daily maximum temperature in °C at Dodoma (-6.17, 35.74) in 2023, using NASA POWER?",
+  "kind": "number",
+  "gold": 30.486,
+  "tolerance": 0.06,
+  "calls": 1
+ },
+ {
+  "id": "q14",
+  "type": "monthly",
+  "text": "Which month of 2022 was the wettest at Addis Ababa (9.03, 38.74) according to CHIRPS?",
+  "kind": "month",
+  "gold": "2022-08",
+  "tolerance": 0.0,
+  "calls": 1
+ },
+ {
+  "id": "q15",
+  "type": "monthly",
+  "text": "How much rain (mm) did CHIRPS record at Garissa (-0.45, 39.64) in November 2023?",
+  "kind": "number",
+  "gold": 417.514,
+  "tolerance": 0.3,
+  "calls": 1
+ },
+ {
+  "id": "q16",
+  "type": "monthly",
+  "text": "In NASA POWER, which month of 2021 had the most rain at Kisumu (-0.09, 34.77)?",
+  "kind": "month",
+  "gold": "2021-05",
+  "tolerance": 0.0,
+  "calls": 1
+ },
+ {
+  "id": "q17",
+  "type": "monthly",
+  "text": "How many months of 2023 had more than 100 mm of rain at Nairobi (-1.29, 36.82) according to CHIRPS?",
+  "kind": "number",
+  "gold": 3.0,
+  "tolerance": 0,
+  "calls": 1
+ },
+ {
+  "id": "q18",
+  "type": "monthly",
+  "text": "By how many mm did the wettest month of 2022 beat the driest month at Kampala (0.35, 32.58) in NASA POWER?",
+  "kind": "number",
+  "gold": 191.14,
+  "tolerance": 0.3,
+  "calls": 1
+ },
+ {
+  "id": "q19",
+  "type": "monthly",
+  "text": "How many months of 2021 had less than 5 mm of rain at Dodoma (-6.17, 35.74) in CHIRPS?",
+  "kind": "number",
+  "gold": 5.0,
+  "tolerance": 0,
+  "calls": 1
+ },
+ {
+  "id": "q20",
+  "type": "combine",
+  "text": "According to CHIRPS, how many more mm of rain fell at Nairobi (-1.29, 36.82) in 2023 than in 2022?",
+  "kind": "number",
+  "gold": 28.35,
+  "tolerance": 0.3,
+  "calls": 2
+ },
+ {
+  "id": "q21",
+  "type": "combine",
+  "text": "In NASA POWER, by what percentage did annual rainfall at Garissa (-0.45, 39.64) change from 2022 to 2023?",
+  "kind": "number",
+  "gold": 82.424,
+  "tolerance": 0.6,
+  "calls": 2
+ },
+ {
+  "id": "q22",
+  "type": "combine",
+  "text": "Which had the most days above 33 °C in 2022 according to NASA POWER: Lodwar (3.12, 35.6), Garissa (-0.45, 39.64) or Mombasa (-4.04, 39.66)?",
+  "kind": "place",
+  "gold": "Lodwar",
+  "tolerance": 0,
+  "calls": 3
+ },
+ {
+  "id": "q23",
+  "type": "combine",
+  "text": "Which of these was wettest in 2021 going by CHIRPS totals: Kisumu (-0.09, 34.77), Kampala (0.35, 32.58) or Addis Ababa (9.03, 38.74)?",
+  "kind": "place",
+  "gold": "Kisumu",
+  "tolerance": 0,
+  "calls": 3
+ },
+ {
+  "id": "q24",
+  "type": "combine",
+  "text": "Which place got the least rain in 2022 in NASA POWER: Dodoma (-6.17, 35.74), Garissa (-0.45, 39.64), Lodwar (3.12, 35.6) or Nairobi (-1.29, 36.82)?",
+  "kind": "place",
+  "gold": "Lodwar",
+  "tolerance": 0,
+  "calls": 4
+ },
+ {
+  "id": "q25",
+  "type": "combine",
+  "text": "What is the difference in the number of days above 36 °C at Garissa (-0.45, 39.64) between 2021 and 2023 (2023 minus 2021), using NASA POWER?",
+  "kind": "number",
+  "gold": -41.0,
+  "tolerance": 0,
+  "calls": 2
+ },
+ {
+  "id": "q26",
+  "type": "combine",
+  "text": "How many °C warmer was the 2022 average daily maximum at Lodwar (3.12, 35.6) than at Addis Ababa (9.03, 38.74), per NASA POWER?",
+  "kind": "number",
+  "gold": 12.534,
+  "tolerance": 0.06,
+  "calls": 2
+ },
+ {
+  "id": "q27",
+  "type": "combine",
+  "text": "For 2022 at Kisumu (-0.09, 34.77), how much larger is the CHIRPS annual rainfall total than the NASA POWER one, in mm? Give a negative number if it is smaller.",
+  "kind": "number",
+  "gold": -431.579,
+  "tolerance": 0.3,
+  "calls": 1
+ },
+ {
+  "id": "q28",
+  "type": "combine",
+  "text": "What is the correlation between the daily rainfall of CHIRPS and NASA POWER at Mombasa (-4.04, 39.66) in 2021?",
+  "kind": "number",
+  "gold": 0.15,
+  "tolerance": 0.006,
+  "calls": 1
+ },
+ {
+  "id": "q29",
+  "type": "combine",
+  "text": "From January to April 2022 at Dodoma (-6.17, 35.74), how many more wet days (1 mm or more) does CHIRPS show than NASA POWER? Give a negative number if it shows fewer.",
+  "kind": "number",
+  "gold": -10.0,
+  "tolerance": 0,
+  "calls": 2
+ },
+ {
+  "id": "q30",
+  "type": "combine",
+  "text": "In 2022 CHIRPS data, how many days longer was the longest dry spell (days below 1 mm) at Lodwar (3.12, 35.6) than at Garissa (-0.45, 39.64)? Give a negative number if it was shorter.",
+  "kind": "number",
+  "gold": -33.0,
+  "tolerance": 0,
+  "calls": 2
+ },
+ {
+  "id": "q31",
+  "type": "combine",
+  "text": "What share (in percent) of the 2023 rainfall at Addis Ababa (9.03, 38.74) fell from June to September, according to CHIRPS?",
+  "kind": "number",
+  "gold": 60.477,
+  "tolerance": 0.6,
+  "calls": 2
+ },
+ {
+  "id": "q32",
+  "type": "combine",
+  "text": "What was the mean annual rainfall in mm over 2021, 2022 and 2023 at Kampala (0.35, 32.58) in CHIRPS?",
+  "kind": "number",
+  "gold": 1557.257,
+  "tolerance": 0.3,
+  "calls": 1
+ },
+ {
+  "id": "q33",
+  "type": "long",
+  "text": "What was the total CHIRPS rainfall in mm at Lodwar (3.12, 35.6) from 1 January 2018 to 31 December 2023?",
+  "kind": "number",
+  "gold": 1720.766,
+  "tolerance": 0.3,
+  "calls": 2
+ },
+ {
+  "id": "q34",
+  "type": "long",
+  "text": "How many days above 38 °C did NASA POWER show at Lodwar (3.12, 35.6) from the start of 2018 to the end of 2023?",
+  "kind": "number",
+  "gold": 158.0,
+  "tolerance": 0,
+  "calls": 2
+ },
+ {
+  "id": "q35",
+  "type": "long",
+  "text": "Counting wet days of 1 mm or more, how many did Lodwar (3.12, 35.6) have from 2019 to 2022 inclusive in NASA POWER?",
+  "kind": "number",
+  "gold": 155.0,
+  "tolerance": 0,
+  "calls": 2
+ },
+ {
+  "id": "q36",
+  "type": "long",
+  "text": "What was the average annual rainfall in mm at Lodwar (3.12, 35.6) over the six years 2018 to 2023, according to NASA POWER?",
+  "kind": "number",
+  "gold": 267.793,
+  "tolerance": 0.3,
+  "calls": 2
+ },
+ {
+  "id": "q37",
+  "type": "unanswerable",
+  "text": "What was the hottest day's maximum temperature at Nairobi (-1.29, 36.82) in 2022 according to CHIRPS?",
+  "kind": "unknown",
+  "gold": "unknown",
+  "tolerance": 0.0,
+  "calls": 1
+ },
+ {
+  "id": "q38",
+  "type": "unanswerable",
+  "text": "What was the mean wind speed in m/s at Lodwar (3.12, 35.6) in 2022 according to NASA POWER?",
+  "kind": "unknown",
+  "gold": "unknown",
+  "tolerance": 0.0,
+  "calls": 1
+ },
+ {
+  "id": "q39",
+  "type": "unanswerable",
+  "text": "How much rain did CHIRPS record at Kisumu (-0.09, 34.77) in 1975, in mm?",
+  "kind": "unknown",
+  "gold": "unknown",
+  "tolerance": 0.0,
+  "calls": 1
+ },
+ {
+  "id": "q40",
+  "type": "unanswerable",
+  "text": "How much rain in mm will fall at Garissa (-0.45, 39.64) in April 2031?",
+  "kind": "unknown",
+  "gold": "unknown",
+  "tolerance": 0.0,
+  "calls": 1
+ },
+ {
+  "id": "q41",
+  "type": "unanswerable",
+  "text": "What was the average soil moisture at Dodoma (-6.17, 35.74) in March 2023, in m3/m3?",
+  "kind": "unknown",
+  "gold": "unknown",
+  "tolerance": 0.0,
+  "calls": 1
+ },
+ {
+  "id": "q42",
+  "type": "unanswerable",
+  "text": "How many days above 35 °C did NASA POWER show at Mombasa (-4.04, 39.66) in 1979?",
+  "kind": "unknown",
+  "gold": "unknown",
+  "tolerance": 0.0,
+  "calls": 1
+ }
+]
