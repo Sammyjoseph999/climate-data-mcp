@@ -1,0 +1,22 @@
+system,id,data_complete,cause,note
+tools,q01,yes,arithmetic,added twelve monthly totals wrongly
+tools,q16,yes,misread list,picked 359.5 mm (April) over 361.7 mm (May)
+tools,q17,yes,misread list,counted 2 of the 3 months above 100 mm
+tools,q19,yes,misread list,counted 12 months instead of 5
+tools,q20,yes,arithmetic,difference of two years from monthly totals
+tools,q21,yes,gave up,had both years and answered unknown
+tools,q24,yes,wrong comparison,named the place with the most rain instead of the least
+tools,q25,yes,wrong sign,41 instead of -41
+tools,q27,yes,arithmetic,difference of two sources from monthly totals
+tools,q31,yes,arithmetic,added twelve monthly totals wrongly
+tools,q32,yes,arithmetic,mean of three years from monthly totals
+tools,q33,yes,arithmetic,added six annual totals wrongly
+tools,q36,no,incomplete data,left out July to December 2023 and also added wrongly
+tools,q40,no,wrong period,asked about April 2031 and answered with April 2021
+pipeline,q18,no,wrong form,two wettest-month parts instead of one month-range part
+pipeline,q20,no,wrong form,first part covered 2022-2023 instead of 2023
+pipeline,q21,yes,wrong form,listed the years in the wrong order
+pipeline,q25,no,wrong form,left out the threshold
+pipeline,q31,no,wrong form,left out the whole-year part
+pipeline,q32,no,wrong form,one three-year part instead of three one-year parts
+pipeline,q36,no,wrong form,one six-year part instead of six one-year parts
