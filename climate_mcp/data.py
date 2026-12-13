@@ -72,7 +72,7 @@ def toolkit_fetcher(source: str, lat: float, lon: float, d0: date, d1: date) -> 
 class DataLayer:
     """Fetches through `fetcher`, rounds coordinates to 0.01 deg for caching, enforces a timeout."""
 
-    def __init__(self, fetcher: Fetcher = toolkit_fetcher, timeout: float = 120.0, cache_size: int = 128):
+    def __init__(self, fetcher: Fetcher = toolkit_fetcher, timeout: float = 300.0, cache_size: int = 128):
         self.fetcher, self.timeout = fetcher, timeout
         self._cached = lru_cache(maxsize=cache_size)(self._fetch)
 
