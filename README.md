@@ -26,7 +26,7 @@ An MCP server that lets a language model ask for point climate data (rainfall, d
 
 <img src="images/outcomes.png" alt="Correct, wrong, invented and unknown answers by system" width="800">
 
-The full analysis is in [notebook.ipynb](notebook.ipynb), and every failure of the two best systems is labelled in [data/failure_labels.csv](data/failure_labels.csv).
+The full analysis is in [notebook.ipynb](notebook.ipynb), and every failure of the two best systems is labelled, with a language model's help, in [data/failure_labels.csv](data/failure_labels.csv).
 
 ## How the comparison works
 
@@ -110,7 +110,7 @@ Then ask, for example: "How many days above 35 °C were there at Lodwar (3.12, 3
 
 ## Limits
 
-**Of the evaluation.** One model, one run per question at temperature 0, and 42 questions written by the same author as the server and the form, so the form suits them. Prompts were adjusted only on four separate development questions. The scorer was corrected once after the run, for all systems alike (any-case "Answer:", bare values, month names or numbers); that changed one mark, in favour of the model without tools. The questions give coordinates, so finding a place is not tested. When the form cannot be executed the fixed code answers "unknown", which is the right answer for four of the six unanswerable questions it got right. Runs replay stored series, so live fetch time and outages are not measured.
+**Of the evaluation.** One model, one run per question at temperature 0, and 42 questions written with a language model's help for the same project as the server and the form, so the form suits them. The answers are computed by code. The failure labels were also made with a language model's help and have not been checked by an independent person. Prompts were adjusted only on four separate development questions. The scorer was corrected once after the run, for all systems alike (any-case "Answer:", bare values, month names or numbers); that changed one mark, in favour of the model without tools. The questions give coordinates, so finding a place is not tested. When the form cannot be executed the fixed code answers "unknown", which is the right answer for four of the six unanswerable questions it got right. Runs replay stored series, so live fetch time and outages are not measured.
 
 **Of the server.**
 
